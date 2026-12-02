@@ -1,0 +1,236 @@
+.site-announcement {
+    padding: 10px 20px;
+    background: #17231f;
+    color: #ffffff;
+    font-size: 12px;
+    text-align: center;
+}
+
+.managed-ad-image {
+    width: clamp(90px, 14vw, 170px);
+    height: 66px;
+    flex: 0 0 auto;
+    object-fit: cover;
+}
+
+.latest-article-link {
+    display: inline-block;
+    margin-top: 11px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid currentColor;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.articles-sidebar-ad img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 14px;
+    object-fit: cover;
+}
+
+.articles-sidebar-ad > span {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--accent-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.articles-sidebar-ad > strong {
+    display: block;
+    margin-bottom: 7px;
+    font-family: var(--font-display);
+    font-size: 19px;
+}
+
+.articles-sidebar-ad > p {
+    margin-bottom: 13px;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.articles-sidebar-ad > a {
+    display: inline-block;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .advertisement-banner:has(.managed-ad-image) {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .managed-ad-image {
+        width: 86px;
+        height: 58px;
+    }
+}
+
+.articles-sidebar-ad {
+    padding: 19px;
+    border: 1px solid #e5e5e0;
+    background: #f5f5f3;
+}
+
+.articles-page-hero {
+    padding: 48px 0 36px;
+    background: #ffffff;
+}
+
+.articles-page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.articles-page-heading h1 {
+    margin-bottom: 9px;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.1;
+}
+
+.articles-page-heading p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.articles-page-count {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    flex: 0 0 auto;
+    padding-bottom: 4px;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.articles-page-count strong {
+    color: var(--primary);
+    font-family: var(--font-display);
+    font-size: 31px;
+}
+
+.articles-ad-section {
+    padding: 0 0 35px;
+    background: #ffffff;
+}
+
+.articles-ad-banner {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 28px;
+    border: 1px solid #ddd8ce;
+    background: #f0eee9;
+}
+
+.ad-left span {
+    color: var(--gray);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.ad-center {
+    text-align: center;
+}
+
+.ad-center strong {
+    font-size: 13px;
+}
+
+.ad-center p {
+    margin-top: 3px;
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.ad-button {
+    padding: 10px 14px;
+    border: 1px solid var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background var(--transition), color var(--transition);
+}
+
+.ad-button:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.articles-sidebar-ad {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    border: 0;
+    background: #eeece7;
+    text-align: center;
+}
+
+.articles-sidebar-ad > span {
+    margin-bottom: 12px;
+    color: var(--gray);
+}
+
+.articles-sidebar-ad > strong {
+    font-size: 25px;
+}
+
+.articles-sidebar-ad > p {
+    max-width: 200px;
+    margin: 8px 0 18px;
+    font-size: 12px;
+}
+
+.articles-sidebar-ad > a {
+    padding: 10px 15px;
+    border: 1px solid var(--primary);
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .articles-page-hero {
+        padding: 34px 0 27px;
+    }
+
+    .articles-page-heading {
+        align-items: flex-start;
+    }
+
+    .articles-ad-banner {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 18px;
+        text-align: center;
+    }
+
+    .articles-ad-banner > * {
+        flex: 1 1 100%;
+    }
+
+    .ad-button {
+        width: fit-content;
+        margin: 0 auto;
+    }
+}
+
+.videos-empty {
+    grid-column: 1 / -1;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    color: var(--gray);
+    font-size: 12px;
+}

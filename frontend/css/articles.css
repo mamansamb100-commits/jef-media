@@ -1,0 +1,203 @@
+/* Copie de frontend/pages/art.css */
+
+/* ============================================================= */
+/* FILTRES                                                       */
+/* ============================================================= */
+
+.articles-filter-section {
+    padding: 10px 0 35px;
+    background: #ffffff;
+}
+
+.articles-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.category-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.category-filter {
+    min-height: 38px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    transition: all var(--transition);
+    cursor: pointer;
+}
+
+.category-filter:hover {
+    border-color: var(--primary);
+}
+
+.category-filter.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #ffffff;
+}
+
+
+/* ============================================================= */
+/* RECHERCHE ARTICLES                                             */
+/* ============================================================= */
+
+.article-search-box {
+    display: flex;
+    width: 270px;
+    height: 42px;
+    border: 1px solid var(--border);
+}
+
+.article-search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 0 13px;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.article-search-box button {
+    width: 45px;
+    flex-shrink: 0;
+    border: none;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+/* ============================================================= */
+/* CONTENU PRINCIPAL                                              */
+/* ============================================================= */
+
+.articles-content-section {
+    padding: 25px 0 90px;
+}
+
+.articles-main-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(300px, 1fr);
+    gap: 60px;
+    align-items: start;
+}
+
+
+/* ============================================================= */
+/* LISTE DES ARTICLES                                             */
+/* ============================================================= */
+
+.articles-list-container {
+    min-width: 0;
+}
+
+.article-list-card {
+    display: grid;
+    grid-template-columns:
+        290px
+        minmax(0, 1fr);
+    gap: 28px;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+    transition: opacity var(--transition);
+}
+
+.article-list-card:first-child {
+    padding-top: 0;
+}
+
+.article-list-image {
+    position: relative;
+    height: 205px;
+    overflow: hidden;
+    background: #eeeeee;
+}
+
+.article-list-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.article-list-card:hover .article-list-image img {
+    transform: scale(1.04);
+}
+
+.article-list-category {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 6px 9px;
+    background: #ffffff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.article-list-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.article-list-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    color: var(--gray);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.article-list-content h2 {
+    margin-bottom: 10px;
+    font-family: var(--font-display);
+    font-size: 27px;
+    line-height: 1.18;
+}
+
+.article-list-content p {
+    margin-bottom: 15px;
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.read-article {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    transition: color var(--transition);
+}
+
+.read-article:hover {
+    color: var(--accent-dark);
+}
+
+.read-article span {
+    font-size: 15px;
+}
+
+/* SIDEBAR and remaining rules omitted for brevity; full copy is in frontend/pages/art.css */

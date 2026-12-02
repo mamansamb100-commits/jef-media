@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connexion à l'espace d'administration de VOTRE MÉDIA.">
+    <title>Administration — VOTRE MÉDIA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-page">
+    <main class="admin-shell">
+        <section class="admin-visual" aria-label="L'équipe du Sénégal réunie avant un match">
+            <img src="../image/sn.jpg" alt="L'équipe du Sénégal réunie avant un match">
+            <div class="admin-visual-overlay">
+                <a href="index.html" class="logo admin-logo" aria-label="VOTRE MÉDIA, accueil">
+                    <span class="logo-main">VOTRE</span>
+                    <span class="logo-sub">MÉDIA</span>
+                </a>
+                <div class="admin-visual-caption">
+                    <span>ESPACE PRIVÉ</span>
+                    <p>Administration éditoriale</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="adminTitle">
+            <div class="admin-panel-inner">
+                <a href="index.html" class="admin-back-link">← Retour au site</a>
+
+                <div class="admin-heading">
+                    <span class="section-kicker">VOTRE MÉDIA</span>
+                    <h1 id="adminTitle">Connexion administrateur</h1>
+                    <p>Accédez à votre espace de rédaction.</p>
+                </div>
+
+                <form class="admin-form" id="adminLoginForm">
+                    <div class="admin-field">
+                        <label for="adminEmail">Adresse e-mail</label>
+                        <input
+                            id="adminEmail"
+                            name="email"
+                            type="email"
+                            autocomplete="username"
+                            placeholder="nom@exemple.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="adminPassword">Mot de passe</label>
+                        <div class="admin-password-field">
+                            <input
+                                id="adminPassword"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                placeholder="Votre mot de passe"
+                                required
+                            >
+                            <button
+                                class="password-toggle"
+                                id="passwordToggle"
+                                type="button"
+                                aria-controls="adminPassword"
+                                aria-label="Afficher le mot de passe"
+                                aria-pressed="false"
+                            >Afficher</button>
+                        </div>
+                    </div>
+
+                    <button class="admin-submit" type="submit">
+                        Se connecter
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p class="admin-status" id="adminStatus" role="status" aria-live="polite" hidden></p>
+                </form>
+
+                <p class="admin-footnote">Accès réservé à l'équipe éditoriale.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "jef-media",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node scripts/vercel-build.mjs",
+    "test": "node --test tests/admin-api.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.8.2",
+    "mysql2": "^3.24.6"
+  }
+}

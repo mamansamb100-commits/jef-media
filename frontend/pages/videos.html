@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Retrouvez les matchs marquants du Sénégal, les résumés des Lions et des entretiens sportifs. Lecture intégrée ou locale selon les droits et fichiers disponibles.">
+    <meta name="keywords" content="vidéos sport Sénégal, Lions, football, matchs historiques, résumés, entretiens, sous-titres français">
+    <meta name="author" content="VOTRE MÉDIA">
+    <meta name="theme-color" content="#111111">
+    <title>Vidéos sportives du Sénégal — VOTRE MÉDIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/videos-page.css">
+</head>
+<body class="videos-page">
+    <header class="site-header">
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <p class="top-bar-date">VOTRE MÉDIA · VIDÉOS DU SÉNÉGAL</p>
+                <div class="top-bar-right">
+                    <a href="index.html#apropos" class="top-link">À propos</a>
+                    <a href="index.html#contact" class="top-link">Contact</a>
+                    <a href="index.html#publicite" class="top-link">Publicité</a>
+                </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <div class="container header-content">
+                <a href="index.html" class="logo" aria-label="VOTRE Média, accueil">
+                    <span class="logo-main">VOTRE</span>
+                    <span class="logo-sub">MÉDIA</span>
+                </a>
+                <nav class="main-navigation" aria-label="Navigation principale">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                    <a href="articles.html" class="nav-link">Actualités</a>
+                    <a href="sports.html" class="nav-link">Sports</a>
+                    <a href="videos.html" class="nav-link active" aria-current="page">Vidéos</a>
+                    <a href="index.html#apropos" class="nav-link">À propos</a>
+                </nav>
+                <div class="header-actions">
+                    <button type="button" class="menu-button" id="menuButton" aria-label="Ouvrir le menu" aria-controls="mobileNavigation" aria-expanded="false">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+            <nav class="mobile-navigation" id="mobileNavigation" aria-label="Navigation mobile">
+                <a href="index.html">Accueil</a>
+                <a href="articles.html">Actualités</a>
+                <a href="sports.html">Sports</a>
+                <a href="videos.html" aria-current="page">Vidéos</a>
+                <a href="index.html#apropos">À propos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="video-page-intro">
+            <div class="container video-page-intro-inner">
+                <div>
+                    <p class="video-eyebrow">LES LIONS EN IMAGES</p>
+                    <h1>Les matchs qui<br><span>ont marqué le Sénégal.</span></h1>
+                    <p class="video-lead">Des exploits mondiaux aux rendez-vous de la CAN : retrouvez les résumés, les interviews et les coulisses du sport sénégalais.</p>
+                </div>
+                <div class="video-page-count" aria-label="Nombre de vidéos publiées">
+                    <strong id="videoCount">—</strong>
+                    <span>vidéos<br>à découvrir</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="video-language-section" aria-label="Aide pour les langues et sous-titres">
+            <div class="container">
+                <aside class="video-language-note">
+                    <span class="video-language-icon" aria-hidden="true">CC</span>
+                    <div>
+                        <strong>Une fiche en français pour chaque match.</strong>
+                        <p>Les titres et descriptions proposés par VOTRE MÉDIA sont en français, mais l’audio original peut être dans une autre langue. Pour une vidéo intégrée, utilisez les paramètres du lecteur YouTube : <strong>⚙ Paramètres → Sous-titres → Français</strong>, ou <strong>Traduire automatiquement → Français</strong> si cette option est proposée. La disponibilité dépend de chaque vidéo. Les fichiers MP4/WebM autorisés, placés dans le dossier local prévu à cet effet, se lisent directement sur ce site.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="video-library-section" aria-labelledby="videoLibraryTitle">
+            <div class="container">
+                <div class="video-library-heading">
+                    <div>
+                        <p class="video-eyebrow">LA MÉDIATHÈQUE VOTRE MÉDIA</p>
+                        <h2 id="videoLibraryTitle">À voir <span>et à revoir.</span></h2>
+                    </div>
+                    <p class="video-library-caption">Lancez la lecture ici; les fichiers locaux autorisés restent sur VOTRE MÉDIA.</p>
+                </div>
+
+                <div class="video-controls">
+                    <div class="video-filter-row" role="group" aria-label="Filtrer les vidéos">
+                        <button class="video-filter is-active" type="button" data-video-filter="all" aria-pressed="true">Tout <span class="video-filter-count" data-filter-count aria-hidden="true">0</span></button>
+                        <button class="video-filter" type="button" data-video-filter="match" aria-pressed="false">Matchs &amp; résumés <span class="video-filter-count" data-filter-count aria-hidden="true">0</span></button>
+                        <button class="video-filter" type="button" data-video-filter="interview" aria-pressed="false">Interviews <span class="video-filter-count" data-filter-count aria-hidden="true">0</span></button>
+                        <button class="video-filter" type="button" data-video-filter="entrainement" aria-pressed="false">Coulisses <span class="video-filter-count" data-filter-count aria-hidden="true">0</span></button>
+                    </div>
+                    <div class="video-search-actions">
+                        <label class="video-search">
+                            <span aria-hidden="true">⌕</span>
+                            <span class="visually-hidden">Rechercher une vidéo dans le catalogue disponible</span>
+                            <input id="videoSearch" type="search" placeholder="Équipe, compétition, année… ex. Sénégal Ghana" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="matchSuggestions" aria-autocomplete="list">
+                            <ul class="match-suggestions" id="matchSuggestions" role="listbox" aria-label="Suggestions de matchs" hidden></ul>
+                        </label>
+                        <button class="video-reset-button" id="videoSearchReset" type="button">Réinitialiser la recherche</button>
+                    </div>
+                </div>
+
+                <p class="video-status" id="videoStatus" role="status" aria-live="polite">Chargement de la médiathèque…</p>
+                <div class="videos-grid" id="videosGrid" aria-live="polite"></div>
+                <div class="videos-empty" id="videosEmpty" hidden>
+                    <strong>Aucune vidéo ne correspond à cette recherche.</strong>
+                    <span>Essayez un autre mot ou réinitialisez la recherche. Les résultats proviennent des vidéos présentes dans le catalogue, pas d’une recherche sur tout le Web.</span>
+                </div>
+                <section class="opponents-index" id="opponentsIndex" aria-labelledby="opponentsIndexTitle">
+                    <div class="video-social-heading">
+                        <div>
+                            <p class="video-eyebrow">RÉPERTOIRE DES AFFRONTEMENTS</p>
+                            <h3 id="opponentsIndexTitle">Tous les adversaires du Sénégal</h3>
+                        </div>
+                        <p class="video-social-status">Cliquez sur un affrontement pour regarder le match sur YouTube (nouvel onglet).</p>
+                    </div>
+                    <div class="opponents-list" id="opponentsList"></div>
+                </section>
+                <section class="match-finder" id="matchFinder" aria-labelledby="matchFinderTitle" hidden>
+                    <div class="match-finder-heading">
+                        <p class="video-eyebrow">RECHERCHE DE MATCHS</p>
+                        <h3 id="matchFinderTitle">Matchs trouvés</h3>
+                        <p class="match-finder-info" id="matchFinderInfo"></p>
+                    </div>
+                    <p class="video-status" id="matchFinderStatus" role="status" aria-live="polite"></p>
+                    <div class="videos-grid" id="matchFinderGrid" aria-live="polite"></div>
+                    <p class="match-finder-fallback" id="matchFinderFallback" hidden></p>
+                </section>
+                <section class="video-social-section" aria-labelledby="socialVideosTitle">
+                    <div class="video-social-heading">
+                        <div>
+                            <p class="video-eyebrow">CONTENUS OFFICIELS</p>
+                            <h3 id="socialVideosTitle">Médias TikTok &amp; Instagram</h3>
+                        </div>
+                        <p id="socialVideoStatus" class="video-social-status" role="status" aria-live="polite">Chargement des médias sociaux…</p>
+                    </div>
+                    <div class="videos-grid" id="socialVideosGrid" aria-live="polite"></div>
+                    <div class="videos-empty" id="socialVideosEmpty">
+                        <strong>Aucun média TikTok ou Instagram n’a encore été ajouté.</strong>
+                        <span>Ajoutez un lien public officiel dans le catalogue pour l’afficher ici. Le lecteur intégré reste hébergé par la plateforme et nécessite une connexion Internet.</span>
+                    </div>
+                </section>
+                <p class="video-rights-note">Les sources YouTube et les médias TikTok/Instagram sont lus dans un lecteur intégré hébergé par leur plateforme : ils ne sont pas locaux. La lecture réellement locale est réservée aux fichiers MP4/WebM que VOTRE MÉDIA est autorisé à héberger; aucun match complet n’est fourni dans ce projet.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo footer-logo" aria-label="VOTRE Média, accueil">
+                    <span class="logo-main">VOTRE</span>
+                    <span class="logo-sub">MÉDIA</span>
+                </a>
+                <p>Informer. Analyser. Donner la parole.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Le média</h3>
+                <a href="index.html">Accueil</a>
+                <a href="articles.html">Actualités</a>
+                <a href="sports.html">Sports</a>
+            </div>
+            <div class="footer-column">
+                <h3>En images</h3>
+                <a href="videos.html">Vidéos</a>
+                <a href="index.html#apropos">À propos</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <a href="index.html#contact">Nous contacter</a>
+                <a href="index.html#publicite">Publicité</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© VOTRE MÉDIA · Tous droits réservés.</p>
+            <p>Rubrique Vidéos</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js" defer></script>
+    <script src="../js/videos-page.js" defer></script>
+</body>
+</html>

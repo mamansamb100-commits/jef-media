@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administration — VOTRE MÉDIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar">
+            <a class="dashboard-brand" href="index.html" aria-label="Retour au site">
+                <span class="logo-main">VOTRE</span>
+                <span class="logo-sub">MÉDIA <small>ADMIN</small></span>
+            </a>
+
+            <span class="sidebar-label">ESPACE DE GESTION</span>
+            <nav class="dashboard-nav" aria-label="Navigation admin">
+                <button class="dashboard-nav-link active" type="button" data-view="overview">Vue générale</button>
+                <button class="dashboard-nav-link" type="button" data-view="articles" data-permission="articles">Articles</button>
+                <button class="dashboard-nav-link" type="button" data-view="featured" data-permission="featured">À la une</button>
+                <button class="dashboard-nav-link" type="button" data-view="videos" data-permission="videos">Vidéos</button>
+                <button class="dashboard-nav-link" type="button" data-view="ads" data-permission="ads">Publicités</button>
+                <button class="dashboard-nav-link" type="button" data-view="users" data-permission="users">Comptes et rôles</button>
+                <button class="dashboard-nav-link" type="button" data-view="settings" data-permission="settings">Réglages du site</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a class="public-site-link" href="index.html">Voir le site <span aria-hidden="true">↗</span></a>
+                <div class="current-admin">
+                    <span class="admin-avatar" id="adminAvatar">A</span>
+                    <span class="admin-identity"><strong id="adminIdentity">Chargement…</strong><small id="adminRole"></small></span>
+                    <button class="logout-button" id="logoutButton" type="button" aria-label="Se déconnecter" title="Se déconnecter">Quitter</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div>
+                    <span class="section-kicker">VOTRE MÉDIA / ADMIN</span>
+                    <h1 id="viewTitle">Vue générale</h1>
+                </div>
+                <button class="action-button" id="primaryAction" type="button" hidden>Ajouter</button>
+            </header>
+
+            <div class="dashboard-content">
+                <section class="dashboard-view active" data-panel="overview">
+                    <div class="welcome-row">
+                        <div>
+                            <h2>Bonjour <span id="welcomeName">—</span></h2>
+                            <p>Voici l'état de votre espace éditorial.</p>
+                        </div>
+                        <span class="server-status"><i></i> Données synchronisées</span>
+                    </div>
+                    <div class="stat-grid">
+                        <article class="stat-item"><span>Articles publiés</span><strong id="publishedCount">—</strong><small>Visibles sur le site</small></article>
+                        <article class="stat-item"><span>Brouillons</span><strong id="draftCount">—</strong><small>À terminer ou relire</small></article>
+                        <article class="stat-item"><span>Vidéos publiées</span><strong id="publishedVideoCount">—</strong><small>Visibles sur l'accueil</small></article>
+                        <article class="stat-item"><span>Publicités actives</span><strong id="activeAdCount">—</strong><small>En diffusion</small></article>
+                        <article class="stat-item"><span>Comptes actifs</span><strong id="activeUserCount">—</strong><small>Équipe d'administration</small></article>
+                    </div>
+                    <div class="overview-section">
+                        <div class="section-title-row"><div><span class="section-kicker">DERNIÈRES MODIFICATIONS</span><h2>Articles récents</h2></div><button class="text-action" type="button" data-open-view="articles">Gérer les articles →</button></div>
+                        <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Article</th><th>Catégorie</th><th>État</th><th>Modifié</th></tr></thead><tbody id="recentArticles"></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="dashboard-view" data-panel="articles" hidden>
+                    <div class="section-title-row view-intro"><div><span class="section-kicker">RÉDACTION</span><h2>Articles du site</h2><p>Publiez, modifiez ou retirez un article. Les images gardent leur cadrage enregistré.</p></div></div>
+                    <div class="toolbar-row"><label class="table-search"><span aria-hidden="true">⌕</span><input id="articleFilter" type="search" placeholder="Filtrer les articles" aria-label="Filtrer les articles"></label><label class="select-filter"><span class="sr-only">Filtrer par état</span><select id="articleStatusFilter"><option value="all">Tous les états</option><option value="published">Publiés</option><option value="draft">Brouillons</option></select></label></div>
+                    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Article</th><th>Catégorie</th><th>État</th><th>À la une</th><th>Modifié</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="articlesTable"></tbody></table></div>
+                    <p class="empty-state" id="articlesEmpty" hidden>Aucun article ne correspond à cette recherche.</p>
+                </section>
+
+                <section class="dashboard-view" data-panel="featured" hidden>
+                    <div class="section-title-row view-intro"><div><span class="section-kicker">ACCUEIL</span><h2>À la une</h2><p>Choisissez jusqu'à trois articles publiés pour la sélection principale de l'accueil.</p></div></div>
+                    <div class="featured-limit"><strong id="featuredCount">— / 3</strong><span>articles sélectionnés</span></div>
+                    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Article</th><th>Catégorie</th><th>État</th><th>Position</th><th><span class="sr-only">Action</span></th></tr></thead><tbody id="featuredTable"></tbody></table></div>
+                    <p class="empty-state" id="featuredEmpty" hidden>Publiez d'abord un article pour pouvoir l'ajouter à la une.</p>
+                </section>
+
+                <section class="dashboard-view" data-panel="videos" hidden>
+                    <div class="section-title-row view-intro"><div><span class="section-kicker">FORMAT COURT</span><h2>Vidéos</h2><p>Ajoutez une vidéo publique, choisissez sa vignette et réglez son cadrage avant publication.</p></div></div>
+                    <div class="toolbar-row"><label class="table-search"><span aria-hidden="true">⌕</span><input id="videoFilter" type="search" placeholder="Filtrer les vidéos" aria-label="Filtrer les vidéos"></label><label class="select-filter"><span class="sr-only">Filtrer par état</span><select id="videoStatusFilter"><option value="all">Tous les états</option><option value="published">Publiées</option><option value="draft">Brouillons</option></select></label></div>
+                    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Vidéo</th><th>Plateforme</th><th>État</th><th>Durée</th><th>Modifiée</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="videosTable"></tbody></table></div>
+                    <div class="empty-state" id="videosEmpty" hidden>Aucune vidéo. Ajoutez-en une pour alimenter le bloc Vidéos de l'accueil.</div>
+                </section>
+
+                <section class="dashboard-view" data-panel="ads" hidden>
+                    <div class="section-title-row view-intro"><div><span class="section-kicker">MONÉTISATION</span><h2>Publicités</h2><p>Choisissez où vos campagnes apparaissent et activez-les quand elles sont prêtes.</p></div></div>
+                    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Campagne</th><th>Emplacement</th><th>État</th><th>Modifiée</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="adsTable"></tbody></table></div>
+                    <div class="empty-state" id="adsEmpty" hidden><p>Aucune publicité. Créez une campagne pour l'afficher sur le site.</p><button class="action-button" type="button" data-section-action="ads">Créer une publicité</button></div>
+                </section>
+
+                <section class="dashboard-view" data-panel="users" hidden>
+                    <div class="section-title-row view-intro"><div><span class="section-kicker">ÉQUIPE</span><h2>Comptes et rôles</h2><p>Les autorisations sont appliquées par le serveur, pas uniquement masquées dans cette interface.</p></div></div>
+                    <div class="role-guide">
+                        <div><strong>Propriétaire</strong><span>Tout gérer, y compris les comptes</span></div>
+                        <div><strong>Administrateur</strong><span>Articles, publicités et réglages</span></div>
+                        <div><strong>Éditeur</strong><span>Gérer les articles, la une et les vidéos</span></div>
+                        <div><strong>Publicité</strong><span>Gérer les campagnes publicitaires</span></div>
+                    </div>
+                    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Compte</th><th>Rôle</th><th>État</th><th>Créé le</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="usersTable"></tbody></table></div>
+                </section>
+
+                <section class="dashboard-view" data-panel="settings" hidden>
+                    <div class="section-title-row view-intro"><div><span class="section-kicker">IDENTITÉ</span><h2>Réglages du site</h2><p>Ces informations sont utilisées sur les pages publiques.</p></div></div>
+                    <form class="settings-form" id="settingsForm">
+                        <label class="form-field"><span>Nom du média</span><input name="siteName" maxlength="60" required></label>
+                        <label class="form-field"><span>Signature</span><input name="tagline" maxlength="160" required></label>
+                        <label class="form-field"><span>Titre principal de l'accueil</span><input name="homeHeadline" maxlength="180" required></label>
+                        <label class="form-field"><span>Message d'information facultatif</span><textarea name="maintenanceMessage" rows="3" maxlength="300" placeholder="Laisser vide pour ne rien afficher"></textarea></label>
+                        <button class="action-button" type="submit">Enregistrer les réglages</button>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog class="editor-dialog" id="articleDialog">
+        <form class="editor-form" id="articleForm">
+            <div class="dialog-heading"><div><span class="section-kicker">RÉDACTION</span><h2 id="articleDialogTitle">Nouvel article</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button></div>
+            <input name="id" type="hidden">
+            <div class="editor-grid">
+                <div class="editor-fields">
+                    <label class="form-field"><span>Titre</span><input name="title" maxlength="160" required></label>
+                    <div class="form-row"><label class="form-field"><span>Catégorie</span><select name="category" required><option value="football">Football</option><option value="actualite">Actualité</option><option value="interview">Interview</option><option value="analyse">Analyse</option><option value="championnat">Championnat</option></select></label><label class="form-field"><span>Publication</span><select name="status"><option value="draft">Brouillon</option><option value="published">Publié</option></select></label></div>
+                    <label class="form-field"><span>Résumé</span><textarea name="summary" rows="3" maxlength="320" required></textarea></label>
+                    <label class="form-field"><span>Contenu de l'article</span><textarea name="body" rows="8" required></textarea></label>
+                    <label class="check-field"><input name="featured" type="checkbox"><span>Afficher dans la sélection « À la une »</span></label>
+                </div>
+                <div class="image-editor">
+                    <label class="form-field"><span>Photo de couverture</span><input id="articleImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                    <div class="crop-preview"><img id="articleImagePreview" alt="Aperçu du cadrage"></div>
+                    <label class="form-field"><span>Description de l'image</span><input name="image_alt" maxlength="240" required></label>
+                    <label class="range-field"><span>Position horizontale <output id="articleXOutput">50%</output></span><input name="image_x" id="articleImageX" type="range" min="0" max="100" value="50"></label>
+                    <label class="range-field"><span>Position verticale <output id="articleYOutput">50%</output></span><input name="image_y" id="articleImageY" type="range" min="0" max="100" value="50"></label>
+                    <small>Le site applique un cadrage uniforme sans déformer l'image.</small>
+                </div>
+            </div>
+            <div class="dialog-actions"><button class="quiet-button" type="button" data-close-dialog>Annuler</button><button class="action-button" type="submit">Enregistrer l'article</button></div>
+        </form>
+    </dialog>
+
+    <dialog class="editor-dialog compact-dialog" id="adDialog">
+        <form class="editor-form" id="adForm">
+            <div class="dialog-heading"><div><span class="section-kicker">CAMPAGNE</span><h2 id="adDialogTitle">Nouvelle publicité</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button></div>
+            <input name="id" type="hidden">
+            <label class="form-field"><span>Nom de la campagne</span><input name="title" maxlength="120" required></label>
+            <label class="form-field"><span>Texte affiché</span><textarea name="description" rows="3" maxlength="300" required></textarea></label>
+            <label class="form-field"><span>Lien de destination</span><input name="target_url" type="url" placeholder="https://exemple.com" required></label>
+            <div class="form-row"><label class="form-field"><span>Emplacement</span><select name="placement"><option value="home">Accueil</option><option value="articles">Actualités</option><option value="both">Accueil et actualités</option></select></label><label class="form-field"><span>État</span><select name="status"><option value="draft">Brouillon</option><option value="active">Active</option></select></label></div>
+            <label class="form-field"><span>Image facultative</span><input id="adImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <div class="crop-preview ad-crop-preview"><img id="adImagePreview" alt="Aperçu de la publicité"></div>
+            <label class="form-field"><span>Description de l'image</span><input name="image_alt" maxlength="240"></label>
+            <div class="form-row"><label class="range-field"><span>Horizontal <output id="adXOutput">50%</output></span><input name="image_x" id="adImageX" type="range" min="0" max="100" value="50"></label><label class="range-field"><span>Vertical <output id="adYOutput">50%</output></span><input name="image_y" id="adImageY" type="range" min="0" max="100" value="50"></label></div>
+            <div class="dialog-actions"><button class="quiet-button" type="button" data-close-dialog>Annuler</button><button class="action-button" type="submit">Enregistrer la publicité</button></div>
+        </form>
+    </dialog>
+
+    <dialog class="editor-dialog" id="videoDialog">
+        <form class="editor-form" id="videoForm">
+            <div class="dialog-heading"><div><span class="section-kicker">FORMAT COURT</span><h2 id="videoDialogTitle">Nouvelle vidéo</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button></div>
+            <input name="id" type="hidden">
+            <div class="editor-grid">
+                <div class="editor-fields">
+                    <label class="form-field"><span>Titre de la vidéo</span><input name="title" maxlength="160" required></label>
+                    <label class="form-field"><span>Description</span><textarea name="description" rows="3" maxlength="320" required></textarea></label>
+                    <div class="form-row"><label class="form-field"><span>Catégorie</span><select name="category"><option value="match">Matchs &amp; résumés</option><option value="football">Football</option><option value="analyse">Analyse</option><option value="interview">Interview</option><option value="actualite">Actualité</option><option value="autre">Autre</option></select></label><label class="form-field"><span>Plateforme</span><select name="platform"><option value="youtube">YouTube</option><option value="tiktok">TikTok</option><option value="reel">Reel</option><option value="other">Autre / fichier local</option></select></label></div>
+                    <label class="form-field"><span>Lien ou fichier de lecture</span><input name="video_url" type="text" inputmode="url" placeholder="https://... ou /videos/match.mp4" required><small>Pour une lecture locale, placez le fichier autorisé dans frontend/videos et indiquez /videos/nom-du-fichier.mp4 (ou .webm).</small></label>
+                    <div class="form-row"><label class="form-field"><span>Durée (ex. 01:25)</span><input name="duration" maxlength="12" pattern="[0-9]{1,3}:[0-9]{2}(:[0-9]{2})?" placeholder="01:25"></label><label class="form-field"><span>Publication</span><select name="status"><option value="draft">Brouillon</option><option value="published">Publiée</option></select></label></div>
+                </div>
+                <div class="image-editor">
+                    <label class="form-field"><span>Vignette</span><input id="videoImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                    <div class="crop-preview"><img id="videoImagePreview" alt="Aperçu du cadrage vidéo"></div>
+                    <label class="form-field"><span>Description de la vignette</span><input name="image_alt" maxlength="240" required></label>
+                    <label class="range-field"><span>Position horizontale <output id="videoXOutput">50%</output></span><input name="image_x" id="videoImageX" type="range" min="0" max="100" value="50"></label>
+                    <label class="range-field"><span>Position verticale <output id="videoYOutput">50%</output></span><input name="image_y" id="videoImageY" type="range" min="0" max="100" value="50"></label>
+                    <small>La vignette est ajustée sans étirement. Les liens officiels sont lus sur la page; les fichiers locaux nécessitent les droits de diffusion.</small>
+                </div>
+            </div>
+            <div class="dialog-actions"><button class="quiet-button" type="button" data-close-dialog>Annuler</button><button class="action-button" type="submit">Enregistrer la vidéo</button></div>
+        </form>
+    </dialog>
+
+    <dialog class="editor-dialog compact-dialog" id="userDialog">
+        <form class="editor-form" id="userForm">
+            <div class="dialog-heading"><div><span class="section-kicker">ÉQUIPE</span><h2>Ajouter un compte</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button></div>
+            <label class="form-field"><span>Adresse e-mail</span><input name="email" type="email" autocomplete="off" required></label>
+            <label class="form-field"><span>Mot de passe temporaire (12 caractères minimum)</span><input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
+            <label class="form-field"><span>Rôle</span><select name="role"><option value="editor">Éditeur</option><option value="advertiser">Publicité</option><option value="admin">Administrateur</option></select></label>
+            <div class="dialog-actions"><button class="quiet-button" type="button" data-close-dialog>Annuler</button><button class="action-button" type="submit">Créer le compte</button></div>
+        </form>
+    </dialog>
+
+    <div class="toast" id="dashboardToast" role="status" aria-live="polite"></div>
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>
